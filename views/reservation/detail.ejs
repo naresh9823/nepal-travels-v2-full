@@ -1,0 +1,47 @@
+
+<h1>Reservation #<%= reservation.id %></h1>
+
+<section class="card">
+  <h2>Trip Details</h2>
+  <p><strong>Bus:</strong> <%= reservation.bus_name %> (<%= reservation.number_plate %>)</p>
+  <p><strong>Route:</strong> <%= reservation.bus_from %> → <%= reservation.bus_to %></p>
+  <p><strong>Departure:</strong> <%= reservation.departure_date %> at <%= reservation.departure_time %></p>
+  <% if (reservation.trip_type === 'round' && reservation.return_date) { %>
+    <p><strong>Return:</strong> <%= reservation.return_date %> at <%= reservation.arrival_time %></p>
+  <% } %>
+  <p><strong>Seats:</strong> <%= reservation.seat_numbers || 'N/A' %></p>
+  <p><strong>Status:</strong> <%= reservation.status %></p>
+</section>
+
+<section class="card">
+  <h2>Passengers & Payment</h2>
+  <ul class="compact-list">
+    <li>Adult: <%= passengers.adult || 0 %></li>
+    <li>Child: <%= passengers.child || 0 %></li>
+    <li>Student: <%= passengers.student || 0 %></li>
+    <li>Senior: <%= passengers.senior || 0 %></li>
+  </ul>
+  <p><strong>Total Amount:</strong> Rs <%= reservation.total_price %></p>
+  <p><strong>Payment:</strong> <%= reservation.payment_method %> (<%= reservation.payment_status %>)</p>
+</section>
+
+<section class="card">
+  <h2>QR Ticket</h2>
+  <% if (reservation.qr_code_data) { %>
+    <img src="<%= reservation.qr_code_data %>" class="qr" alt="QR Ticket" />
+    <p class="muted">Show this QR at the counter or download PDF ticket.</p>
+    <a href="/reservations/<%= reservation.id %>/ticket.pdf" class="btn secondary">Download PDF Ticket</a>
+  <% } else { %>
+    <p>No QR generated.</p>
+  <% } %>
+</section>
+
+<section class="card">
+  <% if (reservation.status !== 'cancelled') { %>
+    <form method="POST" action="/reservations/<%= reservation.id %>/cancel">
+      <button class="btn danger" type="submit">Cancel Reservation</button>
+    </form>
+  <% } else { %>
+    <p class="muted">This reservation is cancelled.</p>
+  <% } %>
+</section>

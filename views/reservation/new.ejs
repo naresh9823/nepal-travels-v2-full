@@ -1,0 +1,100 @@
+
+<h1>Ticket Reservation</h1>
+
+<section class="card">
+  <h2>1. Search Buses</h2>
+  <form method="POST" action="/reservations/search-buses" class="grid">
+    <label>From (Departure)
+      <select name="from_city">
+        <option value="">Any</option>
+        <% fromCities.forEach(c => { %>
+          <option value="<%= c.from_city %>" <%= (search.from_city === c.from_city ? 'selected' : '') %>><%= c.from_city %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>To (Destination)
+      <select name="to_city">
+        <option value="">Any</option>
+        <% toCities.forEach(c => { %>
+          <option value="<%= c.to_city %>" <%= (search.to_city === c.to_city ? 'selected' : '') %>><%= c.to_city %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Departure Date
+      <input type="date" name="departure_date" value="<%= search.departure_date || '' %>" required />
+    </label>
+    <button class="btn primary" type="submit" style="align-self:flex-end;">Find Buses</button>
+  </form>
+</section>
+
+<% if (buses.length) { %>
+<section class="card">
+  <h2>2. Select Bus & Trip</h2>
+  <form method="POST" action="/reservations">
+    <input type="hidden" name="from_city" value="<%= search.from_city %>" />
+    <input type="hidden" name="to_city" value="<%= search.to_city %>" />
+    <input type="hidden" name="departure_date" value="<%= search.departure_date %>" />
+
+    <label>Choose Bus
+      <select name="bus_id" required>
+        <% buses.forEach(b => { %>
+          <option value="<%= b.id %>">
+            <%= b.name %> — <%= b.from_city %> → <%= b.to_city %> (dep <%= b.departure_time %>, Rs <%= b.base_price %>)
+          </option>
+        <% }) %>
+      </select>
+    </label>
+
+    <div class="grid two">
+      <div>
+        <h3>Trip Type</h3>
+        <label class="inline"><input type="radio" name="trip_type" value="oneway" checked /> One-way</label>
+        <label class="inline"><input type="radio" name="trip_type" value="round" /> Round-trip</label>
+        <label>Return Date (if round trip)
+          <input type="date" name="return_date" />
+        </label>
+      </div>
+
+      <div>
+        <h3>Passenger Categories</h3>
+        <div class="grid">
+          <label>Adult
+            <input type="number" name="adult" min="0" value="1" />
+          </label>
+          <label>Child
+            <input type="number" name="child" min="0" value="0" />
+          </label>
+          <label>Student
+            <input type="number" name="student" min="0" value="0" />
+          </label>
+          <label>Senior
+            <input type="number" name="senior" min="0" value="0" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <h3>Seat Selection (simple layout)</h3>
+    <p class="muted">Click seats to select. This is a basic layout (4 seats per row, 8 rows).</p>
+    <div id="seat-grid" class="seat-grid"></div>
+    <input type="hidden" name="seat_numbers" id="seat_numbers" />
+
+    <h3>Payment Method</h3>
+    <label>
+      <select name="payment_method" required>
+        <option value="cash">Pay at Counter (Cash)</option>
+        <option value="online_khalti">Online – Khalti (manual)</option>
+        <option value="online_esewa">Online – eSewa (manual)</option>
+        <option value="online_bank">Online – Bank Transfer</option>
+      </select>
+    </label>
+
+    <button type="submit" class="btn primary full" style="margin-top:1rem;">Confirm Reservation</button>
+    <% if (!currentUser) { %>
+      <p class="alert info" style="margin-top:0.5rem;">You must be logged in to complete reservation.</p>
+    <% } %>
+  </form>
+</section>
+<% } %>
+
+<script src="/js/seats.js"></script>

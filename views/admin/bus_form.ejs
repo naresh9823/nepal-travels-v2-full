@@ -1,0 +1,32 @@
+
+<h1><%= bus ? 'Edit Bus' : 'Add New Bus' %></h1>
+<form method="POST" action="<%= bus ? '/admin/buses/' + bus.id : '/admin/buses' %>" class="card form-card">
+  <label>Name
+    <input type="text" name="name" value="<%= bus ? bus.name : '' %>" required />
+  </label>
+  <label>Number Plate
+    <input type="text" name="number_plate" value="<%= bus ? bus.number_plate : '' %>" />
+  </label>
+  <label>From City
+    <input type="text" name="from_city" value="<%= bus ? bus.from_city : '' %>" required />
+  </label>
+  <label>To City
+    <input type="text" name="to_city" value="<%= bus ? bus.to_city : '' %>" required />
+  </label>
+  <label>Departure Time
+    <input type="time" name="departure_time" value="<%= bus ? bus.departure_time : '' %>" required />
+  </label>
+  <label>Arrival Time
+    <input type="time" name="arrival_time" value="<%= bus ? bus.arrival_time : '' %>" required />
+  </label>
+  <label>Base Price (NPR)
+    <input type="number" name="base_price" step="10" value="<%= bus ? bus.base_price : 1000 %>" required />
+  </label>
+  <label>Season Multiplier
+    <input type="number" name="season_multiplier" step="0.1" value="<%= bus ? bus.season_multiplier : 1.0 %>" />
+  </label>
+  <label>Photo URL (optional)
+    <input type="text" name="photo_url" value="<%= bus ? bus.photo_url : '' %>" />
+  </label>
+  <button class="btn primary full" type="submit">Save</button>
+</form>

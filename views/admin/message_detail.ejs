@@ -1,0 +1,25 @@
+
+<h1>Message #<%= message.id %></h1>
+<section class="card">
+  <p><strong>User:</strong> <%= message.user_name || 'Guest' %> (<%= message.user_email || '-' %>)</p>
+  <p><strong>Subject:</strong> <%= message.subject %></p>
+  <p><strong>Sent:</strong> <%= message.created_at %></p>
+  <p><%= message.body %></p>
+</section>
+
+<section class="card">
+  <h2>Admin Reply</h2>
+  <% if (message.admin_reply) { %>
+    <p><strong>Replied:</strong> <%= message.replied_at %></p>
+    <p><%= message.admin_reply %></p>
+  <% } else { %>
+    <p class="muted">No reply yet.</p>
+  <% } %>
+
+  <form method="POST" action="/admin/messages/<%= message.id %>/reply" class="form-card">
+    <label>Write / Update Reply
+      <textarea name="admin_reply" rows="5"><%= message.admin_reply || '' %></textarea>
+    </label>
+    <button type="submit" class="btn primary">Save Reply</button>
+  </form>
+</section>

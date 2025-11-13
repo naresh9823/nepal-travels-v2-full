@@ -1,0 +1,13 @@
+
+<h1>Login</h1>
+<form method="POST" action="/login" class="card form-card">
+  <% if (error) { %><div class="alert error"><%= error %></div><% } %>
+  <label>Email
+    <input type="email" name="email" required />
+  </label>
+  <label>Password
+    <input type="password" name="password" required />
+  </label>
+  <button type="submit" class="btn primary full">Login</button>
+  <p class="muted">Don't have an account? <a href="/signup">Sign up</a></p>
+</form>

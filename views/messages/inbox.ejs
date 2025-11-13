@@ -1,0 +1,31 @@
+
+<h1>My Messages</h1>
+<section class="card">
+  <a class="btn primary" href="/messages/new">New Message to Admin</a>
+</section>
+
+<section class="card">
+  <% if (!messages.length) { %>
+    <p>No messages yet.</p>
+  <% } else { %>
+    <ul class="message-list">
+      <% messages.forEach(m => { %>
+        <li>
+          <div class="message-header">
+            <h3><%= m.subject %></h3>
+            <span class="muted"><%= m.created_at %></span>
+          </div>
+          <p><%= m.body %></p>
+          <% if (m.admin_reply) { %>
+            <div class="admin-reply">
+              <strong>Admin:</strong>
+              <p><%= m.admin_reply %></p>
+            </div>
+          <% } else { %>
+            <p class="muted">Waiting for admin reply…</p>
+          <% } %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>

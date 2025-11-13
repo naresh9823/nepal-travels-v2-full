@@ -1,0 +1,38 @@
+
+<h1>My Reservations</h1>
+<section class="card">
+  <% if (!reservations.length) { %>
+    <p>No reservations yet. <a href="/reservations/new">Book your first trip</a>.</p>
+  <% } else { %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Bus</th>
+          <th>Route</th>
+          <th>Departure</th>
+          <th>Seats</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Payment</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% reservations.forEach(r => { %>
+          <tr>
+            <td>#<%= r.id %></td>
+            <td><%= r.bus_name %></td>
+            <td><%= r.from_city %> → <%= r.to_city %></td>
+            <td><%= r.departure_date %></td>
+            <td><%= r.seat_numbers || '-' %></td>
+            <td>Rs <%= r.total_price %></td>
+            <td><%= r.status %></td>
+            <td><%= r.payment_status %></td>
+            <td><a class="btn small" href="/reservations/<%= r.id %>">View</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>

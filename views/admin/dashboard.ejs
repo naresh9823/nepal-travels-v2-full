@@ -1,0 +1,25 @@
+
+<h1>Admin Dashboard</h1>
+<section class="card stats">
+  <div>
+    <h2><%= stats.users %></h2>
+    <p>Total Users</p>
+  </div>
+  <div>
+    <h2><%= stats.reservations %></h2>
+    <p>Total Reservations</p>
+  </div>
+  <div>
+    <h2><%= stats.messages %></h2>
+    <p>User Messages</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Quick Links</h2>
+  <div class="admin-links">
+    <a href="/admin/buses" class="btn secondary">Manage Buses & Routes</a>
+    <a href="/admin/reservations" class="btn secondary">View Reservations</a>
+    <a href="/admin/messages" class="btn secondary">User Messages & Replies</a>
+  </div>
+</section>

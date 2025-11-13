@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nepal Travels</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="nt-header">
+    <div class="nt-logo">Nepal<span>Travels</span></div>
+    <nav class="nt-nav">
+      <a href="/">Home</a>
+      <a href="/reservations/new">Ticket Reservation</a>
+      <a href="/service-info">Service Information</a>
+      <a href="/guides">Guides</a>
+      <% if (currentUser) { %>
+        <a href="/my-reservations">My Reservations</a>
+        <a href="/my-messages">My Messages</a>
+        <% if (currentUser.role === 'admin') { %>
+          <a href="/admin">Admin</a>
+        <% } %>
+        <form action="/logout" method="POST" class="nt-inline-form">
+          <button type="submit" class="link-button">
+            Logout (<%= currentUser.name %>)
+          </button>
+        </form>
+      <% } else { %>
+        <a href="/signup">Sign Up</a>
+        <a href="/login">Login</a>
+      <% } %>
+    </nav>
+  </header>
+
+  <main class="nt-main">
+    <%- body %>
+  </main>
+
+  <footer class="nt-footer">
+    <p>&copy; <%= new Date().getFullYear() %> Nepal Travels. All rights reserved.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+
+<h1>Service Information</h1>
+<section class="card">
+  <p>Search for bus routes and schedules before reserving your ticket.</p>
+  <form method="GET" action="/service-info/search" class="grid">
+    <label>From
+      <select name="from_city">
+        <option value="">Any</option>
+        <% fromCities.forEach(c => { %>
+          <option value="<%= c.from_city %>" <%= (search.from_city === c.from_city ? 'selected' : '') %>><%= c.from_city %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>To
+      <select name="to_city">
+        <option value="">Any</option>
+        <% toCities.forEach(c => { %>
+          <option value="<%= c.to_city %>" <%= (search.to_city === c.to_city ? 'selected' : '') %>><%= c.to_city %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Departure Time (after)
+      <input type="time" name="departure_time" value="<%= search.departure_time || '' %>" />
+    </label>
+    <button class="btn primary" type="submit" style="align-self:flex-end;">Search</button>
+  </form>
+</section>
+
+<% if (buses.length) { %>
+<section class="card">
+  <h2>Available Services</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Bus</th>
+        <th>Route</th>
+        <th>Departure</th>
+        <th>Arrival</th>
+        <th>Base Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% buses.forEach(b => { %>
+        <tr>
+          <td><%= b.name %></td>
+          <td><%= b.from_city %> → <%= b.to_city %></td>
+          <td><%= b.departure_time %></td>
+          <td><%= b.arrival_time %></td>
+          <td>Rs <%= b.base_price %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+<% } %>
